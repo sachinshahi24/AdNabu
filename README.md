@@ -92,17 +92,6 @@ All selectors live-inspected on the store using browser DevTools (May 2026).
 
 ---
 
-## Bugs Fixed During Debugging
-
-| Cell | Error | Root Cause | Fix |
-|---|---|---|---|
-| Cell 5 | `NoSuchElementException` | `p.subtitle` does not exist on page | Use `p[role='status']:not([class])` |
-| Cell 5 | `TimeoutException` | Hidden `p[role=status]` matched first | Use `find_element` instead of `wait.until(visibility)` |
-| Cell 6 | `ElementNotInteractableException` | Shopify renders each card twice — first is 0×0 hidden duplicate | Use `execute_script` with `getBoundingClientRect().width > 0` |
-| Driver | `OSError WinError 193` | `webdriver-manager` wrong binary for Python 3.14 | Removed `webdriver-manager` — Selenium 4.6+ manages driver automatically |
-
----
-
 ## Test Cases
 
 | TC ID | Description | Type | Expected Result |
